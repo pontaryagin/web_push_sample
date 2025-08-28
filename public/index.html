@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>掲示板</title>
+    <style>
+        body {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+        .notification-status {
+            margin: 20px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .success { background-color: #e8f5e9; }
+        .warning { background-color: #fff3e0; }
+        .error { background-color: #ffebee; }
+        #postForm {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 5px;
+        }
+        #postForm input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+        #threads {
+            list-style: none;
+            padding: 0;
+        }
+        #threads li {
+            padding: 10px;
+            margin: 5px 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            padding: 8px 16px;
+            background: #1976d2;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover { background: #1565c0; }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <h1>掲示板</h1>
+    <div id="notification-status" class="notification-status warning">
+        Push通知: 準備中...
+    </div>
+    <button id="enableNotifications">Push通知を有効にする</button>
+
+    <form id="postForm">
+        <div>
+            <label for="name">名前:</label>
+            <input type="text" id="name" required>
+        </div>
+        <div>
+            <label for="content">メッセージ:</label>
+            <input type="text" id="content" required>
+        </div>
+        <button type="submit">投稿</button>
+    </form>
+
+    <h2>投稿一覧</h2>
+    <ul id="threads"></ul>
+
+    <script src="main.js"></script>
+</body>
+</html>
